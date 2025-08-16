@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh; background: #acda42;">
+  <div class="card shadow-lg rounded" style="width: 100%; max-width: 85%; border: none;">
+    <div class="card-body">
+      <h2 class="text-center mb-4" style="font-weight: bold; color: #000000;">Inventario por Sucursal</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th style="background-color: #acda42;">Producto</th>
+              <th style="background-color: #acda42;">Categoría</th>
+              <th style="background-color: #acda42;">Sucursal 1</th>
+              <th style="background-color: #acda42;">Sucursal 2</th>
+              <th style="background-color: #acda42;">Sucursal 3</th>
+              <th style="background-color: #acda42;">Sucursal 4</th>
+              <th style="background-color: #acda42;">Sucursal 5</th>
+              <th style="background-color: #acda42;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let producto of productos">
+              <td>{{ producto.nombre }}</td>
+              <td>{{ producto.categoria }}</td>
+              <td>{{ producto.stock.sucursal1 }}</td>
+              <td>{{ producto.stock.sucursal2 }}</td>
+              <td>{{ producto.stock.sucursal3 }}</td>
+              <td>{{ producto.stock.sucursal4 }}</td>
+              <td>{{ producto.stock.sucursal5 }}</td>
+              <td class="fw-bold text-success">{{ calcularTotal(producto.stock) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="text-end mt-4" style="color: #000000;">Stock Total General: <span class="fw-bold">{{ stockGeneral }}</span></h3>
+    </div>
+  </div>
+</div>
